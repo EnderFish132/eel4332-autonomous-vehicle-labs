@@ -1,3 +1,17 @@
+# Reproduction
+# 1 Indoor IST Mapping 
+- World: `ros2 launch "$PWD/final_project_simulation/goosebot/world.launch.py" world:="$PWD/final_project_simulation/ist/ist.sdf"`
+- SLAM: `ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:="$PWD/final_project_simulation/goosebot/slam_goosebot.yaml"`
+- Saved Map: `final_project_simulation/results/ist_map.yaml` and `ist_map.pgm`
+# 2 Indoor IST Navigation 
+- Nav2/AMCL: `ros2 launch "$PWD/final_project_simulation/goosebot/navigation.launch.py" map:="$PWD/final_project_simulation/results/ist_map.yaml"`
+- Destinations: Two interior IST destinations visited via RViz 2D Nav Goal, returning to Home.
+# 3. Outdoor Campus RTK-GPS Navigation
+- World: `ros2 launch "$PWD/final_project_simulation/goosebot/world.launch.py" world:="$PWD/final_project_simulation/campus/campus.sdf" gps_profile:=rtk`
+- Navigation: `ros2 launch "$PWD/final_project_simulation/goosebot/gps_navigation.launch.py" profile:=rtk reference_map:="$PWD/final_project_simulation/campus/reference.yaml"`
+- Waypoints: `python3 final_project_simulation/goosebot/gps_goal.py --waypoint A && python3 final_project_simulation/goosebot/gps_goal.py --waypoint B && python3 final_project_simulation/goosebot/gps_goal.py --home`
+EOF
+
 # Final Project — Indoor and Outdoor Goosebot Navigation
 
 Use **`main`**. Complete IST first, then campus. Build and save a SLAM map in IST. For campus, go directly to Step 9 and use the supplied map for navigation. Navigate with **AMCL indoors** and **RTK-like GPS fusion with the supplied pedestrian-only campus map outdoors**, reaching **two destinations and Home** in each. Compare localization accuracy on one campus drive using wheel odometry/IMU alone, ordinary GPS fusion, and RTK-like GPS fusion. Live navigation with non-RTK GPS strategies, blocked-route testing, and LiDAR tuning are optional. Physical SLAM/Nav2 and mission-client coding are optional; lane following remains the hardware component.
