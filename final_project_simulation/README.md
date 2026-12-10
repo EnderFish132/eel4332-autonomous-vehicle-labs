@@ -1,16 +1,7 @@
 # Reproduction
-# 1 Indoor IST Mapping 
-- World: `ros2 launch "$PWD/final_project_simulation/goosebot/world.launch.py" world:="$PWD/final_project_simulation/ist/ist.sdf"`
-- SLAM: `ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:="$PWD/final_project_simulation/goosebot/slam_goosebot.yaml"`
-- Saved Map: `final_project_simulation/results/ist_map.yaml` and `ist_map.pgm`
-# 2 Indoor IST Navigation 
-- Nav2/AMCL: `ros2 launch "$PWD/final_project_simulation/goosebot/navigation.launch.py" map:="$PWD/final_project_simulation/results/ist_map.yaml"`
-- Destinations: Two interior IST destinations visited via RViz 2D Nav Goal, returning to Home.
-# 3. Outdoor Campus RTK-GPS Navigation
-- World: `ros2 launch "$PWD/final_project_simulation/goosebot/world.launch.py" world:="$PWD/final_project_simulation/campus/campus.sdf" gps_profile:=rtk`
-- Navigation: `ros2 launch "$PWD/final_project_simulation/goosebot/gps_navigation.launch.py" profile:=rtk reference_map:="$PWD/final_project_simulation/campus/reference.yaml"`
-- Waypoints: `python3 final_project_simulation/goosebot/gps_goal.py --waypoint A && python3 final_project_simulation/goosebot/gps_goal.py --waypoint B && python3 final_project_simulation/goosebot/gps_goal.py --home`
-EOF
+1. IST: Run ist.sdf, create results/ist_map.yaml using SLAM, navigate the first interior loop back to Home using RViz.
+2. Outside comparison: Run campus.sdf in comparison mode, record a manual drive, generate results/comparison.png and results/metrics.json.
+3. Outside: Run campus.sdf, navigate to a target along the path near the start position.
 
 # Final Project — Indoor and Outdoor Goosebot Navigation
 
